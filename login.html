@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuctionHub | Sign In</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.94)),
+                url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600")
+                center/cover;
+            color: white;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 420px;
+            padding: 45px 38px;
+            background: rgba(15,15,15,.96);
+            border: 1px solid #9e812d;
+            border-radius: 10px;
+            box-shadow: 0 0 35px rgba(212,175,55,.13);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #d4af37;
+            font-size: 27px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #222;
+            border: 1px solid #383838;
+            border-radius: 5px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #d4af37;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: #d4af37;
+            color: #080808;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #f0cf62;
+        }
+
+        .login-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #d4af37;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #555;
+            font-size: 11px;
+        }
+
+        .error {
+            color: #e57373;
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .success {
+            color: #81c784;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">🦇</div>
+
+    <h1>AUCTIONHUB</h1>
+
+    <p class="subtitle">WELCOME BACK TO GOTHAM</p>
+
+    <div id="loginError" class="error" hidden></div>
+    <div id="loginSuccess" class="success" hidden></div>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label for="email">EMAIL ADDRESS</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your registered email"
+                autocomplete="email"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">PASSWORD</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            SIGN IN
+        </button>
+
+    </form>
+
+    <a href="/" class="back-home">← BACK TO HOMEPAGE</a>
+
+    <div class="footer">
+        © 2026 AUCTIONHUB | THE GOTHAM OF AUCTIONS
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const errorBox = document.getElementById("loginError");
+        const successBox = document.getElementById("loginSuccess");
+        const button = document.querySelector(".login-btn");
+
+        errorBox.hidden = true;
+        successBox.hidden = true;
+
+        button.disabled = true;
+        button.textContent = "AUTHENTICATING...";
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        try {
+
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const text = await response.text();
+
+            let data;
+
+            try {
+                data = text ? JSON.parse(text) : {};
+            } catch {
+                throw new Error(
+                    "Unexpected server response. Check Spring Boot."
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Login failed. Please try again."
+                );
+            }
+
+            if (!data.email || !data.id) {
+                throw new Error(
+                    "Login response is missing user information."
+                );
+            }
+
+            // Display information only; this does not create
+            // a secure authenticated server session.
+            sessionStorage.setItem("userId", data.id);
+            sessionStorage.setItem("userName", data.name);
+            sessionStorage.setItem("userEmail", data.email);
+            sessionStorage.setItem("userRole", data.role || "USER");
+
+            successBox.textContent = "Login successful! Welcome to AuctionHub.";
+            successBox.hidden = false;
+
+           window.location.href = "/auction.html";
+
+        } catch (error) {
+
+            errorBox.textContent = error.message;
+            errorBox.hidden = false;
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "SIGN IN";
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

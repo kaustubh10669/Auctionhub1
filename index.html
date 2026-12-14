@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuctionHub | Enter the Auction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #08090d;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            width: 100%;
+            height: 85px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0c0d12;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #f5c518;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            color: white;
+            border: 1px solid #f5c518;
+        }
+
+        .login-btn:hover {
+            background: #f5c518;
+            color: black;
+        }
+
+        .register-btn {
+            background: #f5c518;
+            color: #08090d;
+        }
+
+        .register-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 78vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    #252525 0%,
+                    #101116 45%,
+                    #08090d 100%
+                );
+        }
+
+        .hero-tag {
+            color: #f5c518;
+            letter-spacing: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 85px);
+            font-weight: 900;
+            letter-spacing: 3px;
+            line-height: 1.1;
+            max-width: 950px;
+        }
+
+        .hero h1 span {
+            color: #f5c518;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: 25px auto 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 16px 35px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #f5c518;
+            color: black;
+        }
+
+        .primary-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1px solid #f5c518;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: #f5c518;
+            color: black;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 65px 8%;
+            background: #0d0e13;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 45px;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: #f5c518;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: #15161c;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #f5c518;
+            transform: translateY(-6px);
+        }
+
+        .feature-icon {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #f5c518;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            color: #777;
+            background: #08090d;
+            border-top: 1px solid #222;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #f5c518;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            nav {
+                padding: 0 5%;
+                height: 75px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-buttons {
+                gap: 8px;
+            }
+
+            .nav-btn {
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                letter-spacing: 1px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            AUCTION<span>HUB</span>
+        </div>
+
+        <div class="nav-buttons">
+
+            <a href="login.html" class="nav-btn login-btn">
+                LOGIN
+            </a>
+
+            <a href="register.html" class="nav-btn register-btn">
+                REGISTER
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-tag">
+            WELCOME TO AUCTIONHUB
+        </div>
+
+        <h1>
+            THE ART OF <span>THE BID.</span>
+        </h1>
+
+        <p>
+            Discover exclusive items, compete with bidders,
+            and claim what you want. Every bid tells a story.
+            Your next winning moment starts here.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="register.html" class="hero-btn primary-btn">
+                CREATE ACCOUNT
+            </a>
+
+            <a href="login.html" class="hero-btn secondary-btn">
+                ENTER AUCTIONHUB
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <h2 class="section-title">
+            WHY <span>AUCTIONHUB?</span>
+        </h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">⚡</div>
+
+                <h3>Live Bidding</h3>
+
+                <p>
+                    Experience exciting auctions and compete
+                    with other bidders for exclusive items.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔒</div>
+
+                <h3>Secure Accounts</h3>
+
+                <p>
+                    Your account and password are protected
+                    through secure authentication.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🏆</div>
+
+                <h3>Win Your Treasure</h3>
+
+                <p>
+                    Discover unique products and make
+                    your winning bid.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 <span>AUCTIONHUB</span>.
+        ALL RIGHTS RESERVED.
+
+    </footer>
+
+</body>
+</html>

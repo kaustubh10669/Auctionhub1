@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuctionHub | Secure Checkout</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090909;
+    color: white;
+    min-height: 100vh;
+    padding: 35px 15px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #d4af37;
+    letter-spacing: 2px;
+}
+
+.secure {
+    color: #aaa;
+    font-size: 13px;
+}
+
+h1 {
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 25px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.card h2 {
+    color: #d4af37;
+    margin-bottom: 22px;
+    font-size: 19px;
+}
+
+.item {
+    background: #202020;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.item p {
+    color: #aaa;
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.amount {
+    font-size: 30px;
+    color: #d4af37;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.methods {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.method {
+    padding: 15px;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.method.selected {
+    border: 1px solid #d4af37;
+    background: #292312;
+}
+
+.method input {
+    margin-right: 10px;
+    accent-color: #d4af37;
+}
+
+label {
+    display: block;
+    color: #ccc;
+    margin: 14px 0 7px;
+    font-size: 13px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #444;
+    background: #101010;
+    color: white;
+    border-radius: 6px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #d4af37;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.row > div {
+    flex: 1;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 23px;
+    border: none;
+    border-radius: 7px;
+    background: #d4af37;
+    color: black;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #f0ce58;
+    transform: translateY(-2px);
+}
+
+.summary {
+    border-top: 1px solid #444;
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+.summary div {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    color: #aaa;
+}
+
+.summary .total {
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.notice {
+    color: #999;
+    font-size: 12px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none;
+}
+
+.success {
+    text-align: center;
+    padding: 55px 20px;
+    background: #151515;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.success-icon {
+    font-size: 65px;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+.success h2 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+@media(max-width:700px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">AUCTIONHUB.</div>
+    <div class="secure">DEMO CHECKOUT</div>
+</header>
+
+<div id="checkout">
+    <h1>Complete Your Bid</h1>
+    <p class="subtitle">Review your bid and continue to simulated checkout.</p>
+
+    <div class="payment-layout">
+
+        <div class="card">
+            <h2>Order Summary</h2>
+
+            <div class="item">
+                <strong id="itemName">Auction Item</strong>
+                <p>Online Auction Bid</p>
+                <div class="amount" id="displayAmount">₹0</div>
+            </div>
+
+            <div class="summary">
+                <div>
+                    <span>Bid Amount</span>
+                    <span id="bidAmount">₹0</span>
+                </div>
+                <div>
+                    <span>Platform Fee</span>
+                    <span>₹0</span>
+                </div>
+                <div class="total">
+                    <span>Total</span>
+                    <span id="totalAmount">₹0</span>
+                </div>
+            </div>
+
+            <p class="notice">
+                This is a simulated payment demonstration.
+                No actual payment will be collected.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Choose Payment Method</h2>
+
+            <div class="methods">
+                <label class="method selected">
+                    <input type="radio" name="payment"
+                    value="UPI" checked>
+                    UPI Payment
+                </label>
+
+                <label class="method">
+                    <input type="radio" name="payment"
+                    value="Card">
+                    Credit / Debit Card
+                </label>
+
+                <label class="method">
+                    <input type="radio" name="payment"
+                    value="Net Banking">
+                    Net Banking
+                </label>
+            </div>
+
+            <div id="upiFields">
+                <label>UPI ID (Demo)</label>
+                <input type="text" id="upi"
+                placeholder="example@upi">
+            </div>
+
+            <div id="cardFields" class="hidden">
+                <label>Cardholder Name</label>
+                <input type="text" id="cardName"
+                placeholder="Name on card">
+
+                <label>Card Number (Demo)</label>
+                <input type="text" id="cardNumber"
+                maxlength="19"
+                placeholder="XXXX XXXX XXXX XXXX">
+
+                <div class="row">
+                    <div>
+                        <label>Expiry Date</label>
+                        <input type="text" id="expiry"
+                        placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div>
+                        <label>CVV (Demo)</label>
+                        <input type="text" id="cvv"
+                        maxlength="4" placeholder="XXX">
+                    </div>
+                </div>
+            </div>
+
+            <div id="bankFields" class="hidden">
+                <label>Select Bank</label>
+                <input type="text" id="bank"
+                placeholder="Enter bank name">
+            </div>
+
+            <button onclick="processPayment()">
+                PAY NOW (DEMO)
+            </button>
+
+            <p class="notice">
+                <strong>DEMO MODE:</strong> Do not enter real
+                banking credentials or card details.
+                This interface does not connect to a bank.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<div id="successPage" class="success hidden">
+    <div class="success-icon">✓</div>
+    <h2>Demo Payment Successful!</h2>
+    <p>Your simulated checkout is complete.</p>
+    <br>
+    <p>Transaction ID:</p>
+    <strong id="transactionId"></strong>
+    <br><br>
+    <p id="successAmount"></p>
+    <button onclick="goBack()">RETURN TO AUCTION</button>
+</div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const amount = Number(params.get("amount")) || 0;
+const item = params.get("item") || "Auction Item";
+
+document.getElementById("itemName").textContent = item;
+
+const formatted = "₹" + amount.toLocaleString("en-IN");
+
+document.getElementById("displayAmount").textContent = formatted;
+document.getElementById("bidAmount").textContent = formatted;
+document.getElementById("totalAmount").textContent = formatted;
+
+const methods = document.querySelectorAll('input[name="payment"]');
+
+methods.forEach(method => {
+    method.addEventListener("change", function() {
+        document.querySelectorAll(".method").forEach(el =>
+            el.classList.remove("selected")
+        );
+
+        this.closest(".method").classList.add("selected");
+
+        document.getElementById("upiFields").classList.add("hidden");
+        document.getElementById("cardFields").classList.add("hidden");
+        document.getElementById("bankFields").classList.add("hidden");
+
+        if(this.value === "UPI") {
+            document.getElementById("upiFields").classList.remove("hidden");
+        }
+
+        if(this.value === "Card") {
+            document.getElementById("cardFields").classList.remove("hidden");
+        }
+
+        if(this.value === "Net Banking") {
+            document.getElementById("bankFields").classList.remove("hidden");
+        }
+    });
+});
+
+function processPayment() {
+    const method = document.querySelector(
+        'input[name="payment"]:checked'
+    ).value;
+
+    if(amount <= 0 || !Number.isFinite(amount)) {
+        alert("Invalid bid amount. Please return to the auction.");
+        return;
+    }
+
+    if(method === "UPI" &&
+       !document.getElementById("upi").value.trim()) {
+        alert("Enter a demo UPI ID.");
+        return;
+    }
+
+    if(method === "Card") {
+        const name = document.getElementById("cardName").value.trim();
+        const number = document.getElementById("cardNumber").value.trim();
+        const expiry = document.getElementById("expiry").value.trim();
+        const cvv = document.getElementById("cvv").value.trim();
+
+        if(!name || !number || !expiry || !cvv) {
+            alert("Fill in all demo card fields.");
+            return;
+        }
+    }
+
+    if(method === "Net Banking" &&
+       !document.getElementById("bank").value.trim()) {
+        alert("Enter a demo bank name.");
+        return;
+    }
+
+    const button = document.querySelector("button");
+    button.disabled = true;
+    button.textContent = "PROCESSING DEMO...";
+
+    setTimeout(() => {
+        document.getElementById("checkout").classList.add("hidden");
+        document.getElementById("successPage").classList.remove("hidden");
+
+        document.getElementById("transactionId").textContent =
+            "DEMO" + Date.now();
+
+        document.getElementById("successAmount").textContent =
+            "Demo amount: " + formatted;
+    }, 1500);
+}
+
+function goBack() {
+    window.location.href = "auction.html";
+}
+
+document.getElementById("cardNumber").addEventListener("input", function() {
+    let value = this.value.replace(/\D/g, "").slice(0,16);
+    this.value = value.replace(/(.{4})/g, "$1 ").trim();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuctionHub | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #111;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logout {
+            background: #d4af37;
+            color: black;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .welcome {
+            padding: 65px 8% 35px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 span {
+            color: #d4af37;
+        }
+
+        .welcome p {
+            color: #999;
+        }
+
+        .container {
+            padding: 20px 8% 70px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 22px;
+        }
+
+        .stat-card {
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 28px;
+        }
+
+        .stat-card h3 {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card h2 {
+            color: #d4af37;
+            font-size: 32px;
+        }
+
+        .actions {
+            margin-top: 40px;
+        }
+
+        .actions h2 {
+            margin-bottom: 20px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .action-card {
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .action-card h3 {
+            color: #d4af37;
+            margin-bottom: 12px;
+        }
+
+        .action-card p {
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .action-card a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🦇 AUCTIONHUB</div>
+
+    <form action="/logout" method="post">
+        <button class="logout" type="submit">LOGOUT</button>
+    </form>
+</header>
+
+<section class="welcome">
+    <h1>WELCOME BACK, <span>GOTHAM!</span></h1>
+    <p>Your auction command center is ready.</p>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>MY AUCTIONS</h3>
+            <h2>00</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>ACTIVE BIDS</h3>
+            <h2>00</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>ITEMS WON</h3>
+            <h2>00</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>ACCOUNT STATUS</h3>
+            <h2>ACTIVE</h2>
+        </div>
+
+    </section>
+
+    <section class="actions">
+
+        <h2>YOUR CONTROL CENTER</h2>
+
+        <div class="action-grid">
+
+            <div class="action-card">
+                <h3>CREATE AUCTION</h3>
+                <p>List your products and invite bidders to compete.</p>
+                <a href="#">COMING SOON →</a>
+            </div>
+
+            <div class="action-card">
+                <h3>MY AUCTIONS</h3>
+                <p>Manage and monitor the auctions you have created.</p>
+                <a href="#">COMING SOON →</a>
+            </div>
+
+            <div class="action-card">
+                <h3>MY BIDS</h3>
+                <p>Track your bids and monitor your auction activity.</p>
+                <a href="#">COMING SOON →</a>
+            </div>
+
+            <div class="action-card">
+                <h3>EXPLORE AUCTIONS</h3>
+                <p>Discover exclusive products available for bidding.</p>
+                <a href="/">EXPLORE NOW →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 AuctionHub | THE GOTHAM OF ONLINE AUCTIONS 🦇
+</footer>
+
+</body>
+</html>

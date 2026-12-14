@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuctionHub | Live Auctions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090a0e;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    min-height: 76px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d0e13;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    color: #f5c518;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: white;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.logout {
+    padding: 11px 20px;
+    background: transparent;
+    border: 1px solid #f5c518;
+    color: #f5c518;
+}
+
+.hero {
+    padding: 55px 8% 35px;
+    background: linear-gradient(120deg, #14151b, #090a0e);
+}
+
+.hero .eyebrow {
+    color: #f5c518;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.hero h1 span,
+.section-heading span {
+    color: #f5c518;
+}
+
+.description {
+    color: #999;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 30px;
+}
+
+.stat strong {
+    display: block;
+    color: #f5c518;
+    font-size: 23px;
+}
+
+.stat small {
+    color: #888;
+}
+
+.section {
+    padding: 35px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+}
+
+.section-heading > span {
+    font-size: 12px;
+}
+
+.auction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.auction-card {
+    background: #14151b;
+    border: 1px solid #303039;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.auction-card:hover {
+    border-color: #f5c518;
+    transform: translateY(-4px);
+}
+
+.product-image {
+    height: 190px;
+    background: #202127;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.live {
+    color: #75d58a;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.ended {
+    color: #ff8585;
+}
+
+.card-content h3 {
+    margin: 12px 0 8px;
+    font-size: 19px;
+}
+
+.details {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 38px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 13px 0;
+    border-top: 1px solid #303039;
+    border-bottom: 1px solid #303039;
+}
+
+.price-row small {
+    display: block;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.price-row strong {
+    color: #f5c518;
+    font-size: 17px;
+}
+
+.timer {
+    color: #ff8585;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.bid-input {
+    width: 100%;
+    padding: 13px;
+    background: #090a0e;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+    font-size: 15px;
+}
+
+.bid-input:focus {
+    border-color: #f5c518;
+}
+
+.bid-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: none;
+    background: #f5c518;
+    color: black;
+    font-size: 14px;
+}
+
+.bid-btn:hover {
+    background: #ffda45;
+}
+
+.bid-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.message {
+    min-height: 18px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #75d58a;
+}
+
+.my-bids {
+    margin-top: 35px;
+    padding: 25px;
+    background: #14151b;
+    border: 1px solid #303039;
+    border-radius: 8px;
+}
+
+.my-bids h2 {
+    margin-bottom: 18px;
+}
+
+.bid-entry {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #303039;
+    font-size: 14px;
+}
+
+.bid-entry span:last-child {
+    color: #f5c518;
+}
+
+.empty {
+    color: #888;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    border-top: 1px solid #252525;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .user-info {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .section, .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .stats {
+        gap: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AUCTION<span>HUB</span></div>
+
+    <div class="user-info">
+        <span id="welcomeUser">Welcome, User</span>
+        <button class="logout" onclick="logout()">LOGOUT</button>
+    </div>
+</header>
+
+<section class="hero">
+
+    <p class="eyebrow">THE GOTHAM MARKETPLACE</p>
+
+    <h1>DISCOVER. <span>BID.</span> WIN.</h1>
+
+    <p class="description">
+        Explore exclusive products, compete with bidders and place your winning bid.
+        Every auction is an opportunity.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong id="auctionCount">4</strong>
+            <small>Auctions Listed</small>
+        </div>
+
+        <div class="stat">
+            <strong id="bidCount">0</strong>
+            <small>Your Bids</small>
+        </div>
+
+        <div class="stat">
+            <strong>LIVE</strong>
+            <small>Marketplace</small>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <h2>LIVE <span>AUCTIONS</span></h2>
+        <span>● ACTIVE BIDDING</span>
+    </div>
+
+    <div class="auction-grid" id="auctionGrid"></div>
+
+    <div class="my-bids">
+
+        <h2>MY <span style="color:#f5c518">BIDDING ACTIVITY</span></h2>
+
+        <div id="myBids">
+            <p class="empty">You haven't placed any bids yet.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 AUCTIONHUB | THE GOTHAM OF AUCTIONS
+</footer>
+
+<script>
+
+// ====================================
+// USER INFORMATION
+// ====================================
+
+const userEmail = sessionStorage.getItem("userEmail");
+const userName = sessionStorage.getItem("userName");
+
+if (!userEmail) {
+    window.location.replace("/login.html");
+}
+
+document.getElementById("welcomeUser").textContent =
+    "Welcome, " + (userName || "User");
+
+// ====================================
+// SAMPLE AUCTION PRODUCTS
+// ====================================
+
+const products = [
+
+    {
+        id: 1,
+        name: "Luxury Chronograph Watch",
+        description: "Premium stainless steel luxury timepiece.",
+        startingPrice: 5000,
+        currentBid: 5000,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",
+        endTime: Date.now() + 3600000
+    },
+
+    {
+        id: 2,
+        name: "Professional Camera",
+        description: "High-performance digital photography camera.",
+        startingPrice: 15000,
+        currentBid: 15000,
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700",
+        endTime: Date.now() + 7200000
+    },
+
+    {
+        id: 3,
+        name: "Premium Sneakers",
+        description: "Limited edition designer sneakers.",
+        startingPrice: 3000,
+        currentBid: 3000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
+        endTime: Date.now() + 5400000
+    },
+
+    {
+        id: 4,
+        name: "Gaming Laptop",
+        description: "High-performance laptop for gaming and work.",
+        startingPrice: 45000,
+        currentBid: 45000,
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700",
+        endTime: Date.now() + 10800000
+    }
+
+];
+
+// ====================================
+// LOAD DEMO BIDS
+// ====================================
+
+const storageKey = "auctionhub_demo_bids_" +
+    encodeURIComponent(userEmail);
+
+let myBidHistory = [];
+
+try {
+    myBidHistory = JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+
+    if (!Array.isArray(myBidHistory)) {
+        myBidHistory = [];
+    }
+
+} catch (error) {
+    myBidHistory = [];
+}
+
+// ====================================
+// DISPLAY AUCTIONS
+// ====================================
+
+function renderAuctions() {
+
+    const grid = document.getElementById("auctionGrid");
+
+    grid.innerHTML = "";
+
+    products.forEach(product => {
+
+        const ended = Date.now() >= product.endTime;
+
+        const card = document.createElement("div");
+
+        card.className = "auction-card";
+
+        card.innerHTML = `
+
+            <div class="product-image">
+
+                <img src="${product.image}"
+                     alt="${product.name}"
+                     onerror="this.style.display='none'">
+
+            </div>
+
+            <div class="card-content">
+
+                <div class="${ended ? 'live ended' : 'live'}">
+                    ${ended ? "AUCTION ENDED" : "● LIVE AUCTION"}
+                </div>
+
+                <h3>${product.name}</h3>
+
+                <p class="details">${product.description}</p>
+
+                <div class="price-row">
+
+                    <div>
+                        <small>STARTING PRICE</small>
+                        <strong>₹${product.startingPrice.toLocaleString("en-IN")}</strong>
+                    </div>
+
+                    <div>
+                        <small>HIGHEST BID</small>
+                        <strong>₹${product.currentBid.toLocaleString("en-IN")}</strong>
+                    </div>
+
+                </div>
+
+                <div class="timer" id="timer-${product.id}">
+                    Calculating...
+                </div>
+
+                <input
+                    class="bid-input"
+                    type="number"
+                    id="bid-${product.id}"
+                    min="${product.currentBid + 1}"
+                    step="1"
+                    placeholder="Enter bid (minimum ₹${(product.currentBid + 1).toLocaleString("en-IN")})"
+                    ${ended ? "disabled" : ""}
+                >
+
+                <button
+                    class="bid-btn"
+                    id="button-${product.id}"
+                    onclick="placeBid(${product.id})"
+                    ${ended ? "disabled" : ""}
+                >
+                    ${ended ? "AUCTION ENDED" : "PLACE YOUR BID"}
+                </button>
+
+                <div class="message" id="message-${product.id}"></div>
+
+            </div>
+        `;
+
+        grid.appendChild(card);
+
+        updateTimer(product);
+
+    });
+
+    document.getElementById("auctionCount").textContent =
+        products.filter(p => Date.now() < p.endTime).length;
+
+}
+
+// ====================================
+// PLACE BID
+// ====================================
+
+
+function placeBid(productId) {
+
+    const product = products.find(p => p.id === productId);
+
+    if (!product) return;
+
+    const input = document.getElementById("bid-" + productId);
+    const message = document.getElementById("message-" + productId);
+
+    const amount = Number(input.value);
+
+    if (Date.now() >= product.endTime) {
+        message.textContent = "This auction has ended.";
+        message.style.color = "#ff8585";
+        renderAuctions();
+        return;
+    }
+
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+        message.textContent = "Enter a valid whole-number bid.";
+        message.style.color = "#ff8585";
+        return;
+    }
+
+    if (amount <= product.currentBid) {
+        message.textContent =
+            "Your bid must be higher than ₹" +
+            product.currentBid.toLocaleString("en-IN");
+
+        message.style.color = "#ff8585";
+        return;
+    }
+
+    // Save demo bid history
+    myBidHistory.unshift({
+        product: product.name,
+        amount: amount,
+        time: new Date().toLocaleString()
+    });
+
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(myBidHistory)
+    );
+
+    // Update current bid for this browser session
+    product.currentBid = amount;
+
+    // Open the demo payment gateway
+    const paymentURL = "payment.html?" + new URLSearchParams({
+        amount: amount,
+        item: product.name
+    }).toString();
+
+    window.location.href = paymentURL;
+}
+
+
+// ====================================
+// MY BIDS
+// ====================================
+
+function renderMyBids() {
+
+    const container = document.getElementById("myBids");
+
+    document.getElementById("bidCount").textContent =
+        myBidHistory.length;
+
+    if (myBidHistory.length === 0) {
+
+        container.innerHTML =
+            '<p class="empty">You haven\'t placed any bids yet.</p>';
+
+        return;
+    }
+
+    container.innerHTML = myBidHistory.map(bid => `
+
+        <div class="bid-entry">
+
+            <span>${bid.product}</span>
+
+            <span>₹${Number(bid.amount).toLocaleString("en-IN")}</span>
+
+        </div>
+
+    `).join("");
+
+}
+
+// ====================================
+// COUNTDOWN TIMER
+// ====================================
+
+function updateTimer(product) {
+
+    const element = document.getElementById("timer-" + product.id);
+
+    if (!element) return;
+
+    const remaining = product.endTime - Date.now();
+
+    if (remaining <= 0) {
+
+        element.textContent = "Auction has ended";
+
+        element.style.color = "#ff8585";
+
+        const input = document.getElementById("bid-" + product.id);
+
+        const button = document.getElementById("button-" + product.id);
+
+        if (input) input.disabled = true;
+
+        if (button) {
+
+            button.disabled = true;
+
+            button.textContent = "AUCTION ENDED";
+
+        }
+
+        return;
+    }
+
+    const hours = Math.floor(remaining / 3600000);
+
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    element.textContent =
+        "TIME LEFT: " +
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+}
+
+// ====================================
+// LOGOUT
+// ====================================
+
+function logout() {
+
+    sessionStorage.removeItem("userId");
+    sessionStorage.removeItem("userName");
+    sessionStorage.removeItem("userEmail");
+    sessionStorage.removeItem("userRole");
+
+    window.location.href = "/login.html";
+
+}
+
+// ====================================
+// INITIALIZE
+// ====================================
+
+renderAuctions();
+
+renderMyBids();
+
+setInterval(() => {
+
+    products.forEach(updateTimer);
+
+}, 1000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AuctionHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #292929, #08090d 65%);
+            font-family: Arial, sans-serif;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 430px;
+            background: #111217;
+            padding: 40px;
+            border: 1px solid #383838;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #f5c518;
+            margin-bottom: 12px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #1c1d23;
+            border: 1px solid #393939;
+            border-radius: 5px;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            border-color: #f5c518;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #f5c518;
+            color: #08090d;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: white;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .login-link {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .login-link a {
+            color: #f5c518;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #f5c518;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="logo">
+        AUCTION<span>HUB</span>
+    </div>
+
+    <h2>CREATE YOUR ACCOUNT</h2>
+
+    <p class="subtitle">
+        Join the auction. Make your winning bid.
+    </p>
+
+    <form id="registerForm">
+
+        <label for="name">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Create a password"
+            minlength="6"
+            required
+        >
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            minlength="6"
+            required
+        >
+
+        <button type="submit" id="registerButton">
+            CREATE ACCOUNT
+        </button>
+
+        <div id="message"></div>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </div>
+
+    <a href="index.html" class="back-link">
+        ← Back to AuctionHub
+    </a>
+
+</div>
+
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        const message = document.getElementById("message");
+        const button = document.getElementById("registerButton");
+
+        if (password !== confirmPassword) {
+            message.style.color = "#ff5555";
+            message.textContent = "Passwords do not match!";
+            return;
+        }
+
+        if (password.length < 6) {
+            message.style.color = "#ff5555";
+            message.textContent =
+                "Password must contain at least 6 characters.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "CREATING ACCOUNT...";
+
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                message.style.color = "#4caf50";
+                message.textContent =
+                    "Registration successful! Redirecting to login...";
+
+                setTimeout(function() {
+                    window.location.href = "login.html";
+                }, 1800);
+
+            } else {
+
+                message.style.color = "#ff5555";
+                message.textContent =
+                    data.message || "Registration failed.";
+
+            }
+
+        } catch (error) {
+
+            message.style.color = "#ff5555";
+            message.textContent =
+                "Cannot connect to AuctionHub server.";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "CREATE ACCOUNT";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
